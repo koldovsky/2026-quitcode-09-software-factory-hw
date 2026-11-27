@@ -6,7 +6,8 @@
 - Команда: property-workflows
 - GitHub-логін: yuriivynar
 - Ваше репо: https://github.com/yuriivynar/property-workflows
-- SHA: 74eb4a80a9c11b5503da6cd3ea618fa2a7c62cb2
+- SHA: 4d13688a7338e6d0a24573460b9ed5ba0129a177
+- SHA на дедлайн: 74eb4a80a9c11b5503da6cd3ea618fa2a7c62cb2 (посилання нижче, закріплені на ньому, показують стан на дедлайн)
 - Репо вимог PM: https://github.com/solomchaak/property-workflows-spec
 - Прод-URL: https://property-workflows-eta.vercel.app
 
@@ -55,3 +56,20 @@
 - UAT на проді двійника (специфікації UAT основного репо @ `060e0be`, запущені з окремої копії з ключами двійника): **строго 12 з 19 PASS** — 7 FAIL на відсутньому `data-testid="your-tasks"` (домовленість розмітки основного репо, не вимога PM; агент на кадрах бачить правильний текст); з адаптером текстових локаторів — **18 з 19 PASS**, AC-VENDOR-12 FAIL лише на рядку «поза кадром AC» (клікабельний рядок, ADR 0008). Звіти — https://github.com/yuriivynar/property-workflows-factory/tree/main/docs/qa/uat
 - Звіт порівняння «звичайно проти фабрики»: https://github.com/yuriivynar/property-workflows-factory/blob/main/docs/qa/factory-comparison.md — обсяг, час, вартість, що ворота не спіймали (головне: `launchRun` після `vendor-list` пропускає вендора до `rpc` — зупиняє лише база; рев'юер фабрики відзначив як неблокуюче; частково вада контракту задачі), висновки
 - PR зі звітами: https://github.com/yuriivynar/property-workflows-factory/pull/3 (перший прогін), https://github.com/yuriivynar/property-workflows-factory/pull/10 (увесь зріз)
+
+## Після рев'ю (27.11.2026)
+
+Поле SHA вище — поточний `main` із виправленнями за рев'ю; стан на дедлайн — «SHA на дедлайн».
+
+Рев'ю 12.11:
+1. **Мутант E07 і `mutation:sql` у CI** — https://github.com/yuriivynar/property-workflows/pull/77.
+2. **«Дано» AC-TASK-19 і AC-VENDOR-09 фікстурою** — `Cast.template`, повний UAT 22 з 22 PASS (https://github.com/yuriivynar/property-workflows/pull/78).
+3. **`e2e` обов'язкова** — так, з https://github.com/yuriivynar/property-workflows/pull/77.
+
+Рев'ю 16.11:
+1. **Акаунт без ролі не стає менеджером** — default `vendor` (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/supabase/migrations/20261126224855_least_privilege_defaults_and_document_fields.sql#L11), DB-тест https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/tests/db/least-privilege-default.test.ts (https://github.com/yuriivynar/property-workflows/pull/134).
+2. **«Мутанти: SQL-правила» обов'язкова й стартує на зміни тестів** — у required checks `solo-main`; фільтр стежить і за `tests/db`, значення подій — через `env` (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/.github/workflows/quality.yml; https://github.com/yuriivynar/property-workflows/pull/134).
+3. **Фабрика: матриця прав на кожному релізі** — не зроблено: двійник після рев'ю не змінювався.
+- Proof pack, «Приймання PM» — оновлено (https://github.com/yuriivynar/property-workflows/blob/4d13688a7338e6d0a24573460b9ed5ba0129a177/docs/qa/proof-pack.md; https://github.com/yuriivynar/property-workflows/pull/134).
+
+- Зелений CI на `main @ 4d13688`: https://github.com/yuriivynar/property-workflows/actions/runs/45981475618; smoke проду на тому самому коміті: https://github.com/yuriivynar/property-workflows/actions/runs/45981549148.
